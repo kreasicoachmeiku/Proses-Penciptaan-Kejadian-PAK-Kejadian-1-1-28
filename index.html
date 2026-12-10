@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Viewport & Encoding Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan 6 Hari Penciptaan - PAK SD Kelas 1</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js CDN for synthesized sound effects (zero external audio files needed) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Google Fonts: Fredoka for playful kid-friendly display & Plus Jakarta Sans for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Typography & Base Styling */
+        :root {
+            --font-display: 'Fredoka', cursive, sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+        }
+
+        /* Tactile 3D Kid-Friendly Button Styling */
+        .btn-3d {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease;
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-3d:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* Floating & Bouncing Animations for Creation Characters */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.5)); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.9)); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(12px); }
+            70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes wiggleWrong {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-2deg); }
+            40% { transform: translateX(8px) rotate(2deg); }
+            60% { transform: translateX(-6px) rotate(-1deg); }
+            80% { transform: translateX(6px) rotate(1deg); }
+        }
+
+        .animate-float {
+            animation: gentleFloat 3.4s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        .animate-pop {
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-wiggle {
+            animation: wiggleWrong 0.42s ease-in-out;
+        }
+
+        /* Custom Scrollbar for Day Selector */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Canvas container sizing */
+        #creation-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.25rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Top Navigation & Progress Header -->
+    <header class="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-2">
+        <div class="bg-white/90 backdrop-blur-md border-2 border-sky-200 rounded-3xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Subject Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 flex items-center justify-center shadow-inner border-2 border-white shrink-0">
+                    <!-- Mini Sun/Star SVG -->
+                    <svg class="w-7 h-7 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18.75a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25a.75.75 0 01.75-.75zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">
+                        PAK SD Kelas 1 • Kejadian 1:1–28
+                    </span>
+                    <h1 class="text-lg sm:text-2xl font-bold text-slate-800 leading-tight">
+                        Petualangan 6 Hari Penciptaan
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Stars Counter & Sound / Reset Controls -->
+            <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3 py-1.5 rounded-2xl">
+                    <span class="text-xl" aria-hidden="true">⭐</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-800">Bintang:</span>
+                    <span id="star-count" class="text-base sm:text-lg font-extrabold text-amber-600">0</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-700">/6</span>
+                </div>
+
+                <button id="btn-sound" type="button" aria-label="Suara Aktif/Nonaktif"
+                    class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-300 p-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                    <span id="sound-icon" class="text-lg">🔊</span>
+                    <span id="sound-label" class="hidden md:inline">Suara</span>
+                </button>
+
+                <button id="btn-home" type="button" aria-label="Kembali ke Menu Awal"
+                    class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 p-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                    <span class="text-lg">🏠</span>
+                    <span class="hidden md:inline">Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-5 flex flex-col">
+
+        <!-- VIEW 1: WELCOME / INTRO SCREEN -->
+        <section id="view-intro" class="flex-1 flex flex-col justify-center items-center animate-pop">
+            <div class="w-full bg-white/95 backdrop-blur-md border-4 border-white rounded-[2rem] shadow-xl p-5 sm:p-8 md:p-10 text-center relative overflow-hidden">
+                <!-- Decorative soft clouds -->
+                <div class="hidden sm:block absolute -top-6 -left-6 w-28 h-28 bg-sky-100 rounded-full opacity-70 pointer-events-none"></div>
+                <div class="hidden sm:block absolute -bottom-8 -right-8 w-36 h-36 bg-amber-100 rounded-full opacity-70 pointer-events-none"></div>
+
+                <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-4">
+                    <span>📖</span>
+                    <span>Belajar Sambil Bermain Bersama Karakter Ciptaan Tuhan</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-slate-800 mb-3">
+                    Hai Adik-Adik Kelas 1! 👋
+                </h2>
+                <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed mb-6">
+                    Yuk kita bantu <strong class="text-sky-700">Kak Lentera</strong> dan teman-teman ciptaan Tuhan menyusun kembali <strong class="text-emerald-700">6 Hari Penciptaan</strong> dari <strong class="text-amber-700">Kejadian 1:1–28</strong>. Sentuh karakternya, dengarkan ceritanya, dan jawab kuis serunya!
+                </p>
+
+                <!-- Showcase of Creation Characters (SVG) -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 max-w-4xl mx-auto mb-7" id="intro-characters-grid">
+                    <!-- Populated via JS for clean reusability -->
+                </div>
+
+                <!-- Primary Start Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <button id="btn-start-adventure" type="button"
+                        class="btn-3d w-full sm:w-auto bg-gradient-to-b from-emerald-400 to-emerald-600 text-white border-2 border-emerald-700 px-8 py-4 rounded-2xl font-display text-xl sm:text-2xl font-bold flex items-center justify-center gap-3">
+                        <span>🚀</span>
+                        <span>Mulai Petualangan Hari 1</span>
+                    </button>
+
+                    <button id="btn-open-map" type="button"
+                        class="btn-3d w-full sm:w-auto bg-gradient-to-b from-sky-400 to-sky-600 text-white border-2 border-sky-700 px-6 py-4 rounded-2xl font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
+                        <span>🗺️</span>
+                        <span>Pilih Hari (1–6)</span>
+                    </button>
+
+                    <button id="btn-toggle-video-intro" type="button"
+                        class="btn-3d w-full sm:w-auto bg-gradient-to-b from-rose-400 to-rose-600 text-white border-2 border-rose-700 px-6 py-4 rounded-2xl font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
+                        <span>▶️</span>
+                        <span>Video YouTube</span>
+                    </button>
+                </div>
+
+                <!-- YouTube Learning Video Box (Kejadian 1:1-28) -->
+                <div id="youtube-learning-panel" class="hidden mt-7 max-w-4xl mx-auto bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-4 sm:p-5 text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
+                                📺 Video Pembelajaran YouTube • Kejadian 1:1–28
+                            </span>
+                            <h3 id="yt-active-title" class="text-base sm:text-lg font-bold text-slate-800 mt-1">
+                                TUHAN MENCIPTAKAN DUNIA - KEJADIAN 1 PENCIPTAAN | Animasi Cerita Alkitab
+                            </h3>
+                        </div>
+                        <a id="yt-external-link" href="https://www.youtube.com/watch?v=U9ozjU2hoY0" target="_blank" rel="noopener noreferrer"
+                            class="btn-3d bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5">
+                            <span>Buka di YouTube</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+
+                    <!-- Playlist / Video Selector Buttons -->
+                    <div id="yt-video-tabs" class="flex flex-wrap gap-2 mb-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Responsive 16:9 YouTube Player -->
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border-2 border-rose-200 shadow-inner">
+                        <iframe id="yt-player-iframe"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/U9ozjU2hoY0"
+                            title="Video Pembelajaran Penciptaan Kejadian 1"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: MAP / DAY SELECTION SCREEN -->
+        <section id="view-map" class="hidden flex-1 flex flex-col animate-pop">
+            <div class="bg-white/95 backdrop-blur-md border-4 border-white rounded-[2rem] shadow-xl p-5 sm:p-7 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700 mb-1">
+                            Peta Petualangan
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                            Pilih Hari Penciptaan (1–6) 🗺️
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="completion-badge" class="bg-amber-100 text-amber-800 border border-amber-300 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold">
+                            0 dari 6 Hari Selesai
+                        </span>
+                        <button id="btn-show-summary" type="button"
+                            class="btn-3d bg-gradient-to-b from-purple-400 to-purple-600 text-white border-2 border-purple-700 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                            <span>📜</span>
+                            <span>Rangkuman</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Celebration Banner when all 6 stars earned -->
+                <div id="final-celebration-banner" class="hidden mb-5 bg-gradient-to-r from-amber-100 via-yellow-100 to-emerald-100 border-2 border-amber-300 rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-center sm:text-left">
+                        <span class="text-3xl sm:text-4xl animate-glow">🏆</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-amber-900">
+                                Hebat! Semua 6 Bintang Penciptaan Sudah Diraih!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-amber-800 font-semibold">
+                                "Maka Allah melihat segala yang dijadikan-Nya itu, sungguh amat baik." (Kejadian 1:31)
+                            </p>
+                        </div>
+                    </div>
+                    <button id="btn-banner-summary" type="button"
+                        class="btn-3d shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold">
+                        Lihat Rangkuman 🌟
+                    </button>
+                </div>
+
+                <!-- Grid of 6 Creation Days -->
+                <div id="map-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: ACTIVE DAY PLAY SCREEN -->
+        <section id="view-day" class="hidden flex-1 flex flex-col gap-3 animate-pop">
+            <!-- Horizontal Day Pills Bar -->
+            <div id="day-pills-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-md border-4 border-white rounded-[2rem] shadow-xl p-4 sm:p-6 flex-1 flex flex-col justify-between">
+                <div>
+                    <!-- Day Title & Verse Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span id="day-badge" class="px-3 py-1 rounded-xl text-white font-display font-bold text-sm sm:text-base shadow bg-indigo-600">
+                                Hari ke-1
+                            </span>
+                            <div>
+                                <h2 id="day-title" class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+                                    Terang & Gelap
+                                </h2>
+                                <p id="day-verse" class="text-xs font-extrabold text-sky-700">
+                                    Kejadian 1:1–5
+                                </p>
+                            </div>
+                        </div>
+
+                        <button id="btn-read-story" type="button"
+                            class="btn-3d bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                            <span>🎵</span>
+                            <span>Nada Cerita</span>
+                        </button>
+                    </div>
+
+                    <!-- Two-Column Interactive Area: Animated Canvas + Story/Characters/Quiz -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+                        <!-- Left: Animated Scene Canvas & Story -->
+                        <div class="lg:col-span-6 flex flex-col gap-3">
+                            <div class="w-full h-48 sm:h-56 rounded-3xl overflow-hidden border-2 border-sky-200 bg-slate-100 shadow-inner relative">
+                                <canvas id="creation-canvas"></canvas>
+                            </div>
+
+                            <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-1">
+                                    📖 Kisah Alkitab
+                                </div>
+                                <p id="day-story" class="text-xs sm:text-sm text-slate-700 leading-relaxed font-semibold">
+                                    <!-- Populated via JS -->
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right: Creation Characters & Mini Quiz -->
+                        <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+                            <!-- Characters Section -->
+                            <div class="bg-slate-50/90 border-2 border-slate-200 rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between gap-2 mb-2.5">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                                        🧸 Karakter Ciptaan (Sentuh Aku!)
+                                    </span>
+                                    <span id="char-explored-count" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                        0/2 Disentuh
+                                    </span>
+                                </div>
+
+                                <div id="characters-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+                                    <!-- Populated via JS -->
+                                </div>
+
+                                <div id="character-speech-bubble" class="bg-white border-2 border-amber-200 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm">
+                                    💬 Klik karakter untuk mendengar ceritanya!
+                                </div>
+                            </div>
+
+                            <!-- Quiz Section -->
+                            <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                                        ❓ Kuis Bintang Penciptaan
+                                    </span>
+                                    <span id="day-star-status" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-slate-500 border border-slate-200">
+                                        Belum Dapat ⭐
+                                    </span>
+                                </div>
+
+                                <p id="quiz-question" class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2.5">
+                                    <!-- Populated via JS -->
+                                </p>
+
+                                <div id="quiz-options" class="space-y-2">
+                                    <!-- Populated via JS -->
+                                </div>
+
+                                <div id="quiz-feedback" class="hidden mt-2.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-extrabold">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation Between Days -->
+                <div class="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-slate-100">
+                    <button id="btn-prev-day" type="button"
+                        class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>⬅️</span>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <a href="https://www.youtube.com/watch?v=U9ozjU2hoY0" target="_blank" rel="noopener noreferrer"
+                        class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 border-2 border-rose-300 px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm inline-flex items-center gap-1.5">
+                        <span>▶️</span>
+                        <span class="hidden sm:inline">Video Penciptaan</span>
+                    </a>
+
+                    <button id="btn-next-day" type="button"
+                        class="btn-3d bg-gradient-to-b from-sky-400 to-sky-600 text-white border-2 border-sky-700 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span id="next-day-label">Hari Berikutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: SUMMARY & COMPLETION VIEW -->
+        <section id="view-summary" class="hidden flex-1 flex flex-col animate-pop">
+            <div class="bg-white/95 border-4 border-white rounded-[2rem] shadow-xl p-5 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-6">
+                        <div class="text-5xl sm:text-6xl mb-2 animate-float">🌟</div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 mb-2">
+                            Rangkuman 6 Hari Penciptaan
+                        </h2>
+                        <p class="text-xs sm:text-base text-slate-600 font-semibold">
+                            Tuhan menciptakan seluruh alam semesta dengan penuh kasih, keteraturan, dan hikmat (Kejadian 1:1–28). Mari kita rawat bumi ciptaan Tuhan dengan sukacita!
+                        </p>
+                    </div>
+
+                    <div id="summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-slate-100">
+                    <button id="btn-back-to-map" type="button"
+                        class="btn-3d bg-sky-500 hover:bg-sky-600 text-white border-2 border-sky-700 px-5 py-3 rounded-2xl font-bold text-sm flex items-center gap-2">
+                        <span>🗺️</span>
+                        <span>Kembali ke Peta Hari</span>
+                    </button>
+
+                    <button id="btn-reset-progress" type="button"
+                        class="btn-3d bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 px-5 py-3 rounded-2xl font-bold text-sm flex items-center gap-2">
+                        <span>🔄</span>
+                        <span>Ulangi dari Awal</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="w-full max-w-6xl mx-auto px-4 py-3 text-center text-xs text-slate-500 font-semibold">
+        Pendidikan Agama Kristen SD Kelas 1 • Cerita Alkitab Kejadian 1:1–28 • Dibuat untuk Belajar Ceria
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. DATA PENCIPTAAN (KEJADIAN 1:1-28) & KARAKTER TEMATIK
+           ========================================================================= */
+        const CREATION_VIDEOS = [
+            {
+                id: "U9ozjU2hoY0",
+                shortLabel: "Animasi Cerita 1",
+                title: "TUHAN MENCIPTAKAN DUNIA - KEJADIAN 1 PENCIPTAAN | Animasi Cerita Alkitab",
+                url: "https://www.youtube.com/watch?v=U9ozjU2hoY0"
+            },
+            {
+                id: "afxcc1Mm5ak",
+                shortLabel: "Sekolah Minggu",
+                title: "KISAH PENCIPTAAN Kejadian 1:1-31 cerita alkitab anak sekolah minggu TUHAN BAIK",
+                url: "https://www.youtube.com/watch?v=afxcc1Mm5ak"
+            },
+            {
+                id: "J2DV-dBZ2sg",
+                shortLabel: "Komik Alkitab Anak",
+                title: "TUHAN MENCIPTAKAN DUNIA | Animasi Alkitab Anak | cerita sekolah minggu",
+                url: "https://www.youtube.com/watch?v=J2DV-dBZ2sg"
+            }
+        ];
+
+        const CREATION_DAYS = [
+            {
+                day: 1,
+                badgeText: "Hari ke-1",
+                badgeColor: "bg-indigo-600",
+                cardBg: "from-indigo-50 to-amber-50 border-indigo-200",
+                title: "Terang & Gelap",
+                verse: "Kejadian 1:1–5",
+                shortSummary: "Allah berfirman 'Jadilah terang!' dan memisahkan terang dari gelap (Siang & Malam).",
+                story: "Pada mulanya gelap gulita menutupi samudra raya. Lalu Allah berfirman, 'Jadilah terang!' Terang pun muncul. Allah menamai terang itu 'siang' dan gelap itu 'malam'.",
+                canvasTheme: "day1",
+                characters: [
+                    {
+                        id: "lentera",
+                        name: "Kak Lentera",
+                        role: "Sahabat Terang",
+                        say: "Halo Adik! Waktu Tuhan berkata 'Jadilah terang!', aku bersinar cerah mengusir gelapnya malam!",
+                        note: [523.25, 659.25, 783.99],
+                        svgType: "lentera"
+                    },
+                    {
+                        id: "malam",
+                        name: "Si Bulan Malam",
+                        role: "Penjaga Waktu Istirahat",
+                        say: "Malam yang tenang juga ciptaan Tuhan yang baik supaya kita bisa tidur nyenyak dan berdoa.",
+                        note: [392.00, 493.88, 587.33],
+                        svgType: "bulan"
+                    }
+                ],
+                quiz: {
+                    question: "Apa yang pertama kali Allah ciptakan saat Ia berfirman di Hari ke-1?",
+                    options: [
+                        { text: "Terang (Siang & Malam)", correct: true },
+                        { text: "Burung-burung di langit", correct: false },
+                        { text: "Ikan di dalam laut", correct: false }
+                    ],
+                    successMsg: "Puji Tuhan! Benar sekali! Allah memisahkan terang (siang) dan gelap (malam).",
+                    retryMsg: "Hampir tepat! Coba ingat kembali firman Allah yang pertama: 'Jadilah ...'"
+                }
+            },
+            {
+                day: 2,
+                badgeText: "Hari ke-2",
+                badgeColor: "bg-sky-500",
+                cardBg: "from-sky-50 to-cyan-50 border-sky-200",
+                title: "Cakrawala (Langit)",
+                verse: "Kejadian 1:6–8",
+                shortSummary: "Allah menjadikan cakrawala yang luas dan memisahkan air di bawah dengan air di atas.",
+                story: "Pada hari kedua, Allah berfirman supaya ada cakrawala di tengah air untuk memisahkan air dari air. Allah menamai cakrawala itu 'langit'.",
+                canvasTheme: "day2",
+                characters: [
+                    {
+                        id: "awan",
+                        name: "Awan Kapas",
+                        role: "Penari Cakrawala",
+                        say: "Wuuush! Aku melayang riang di langit luas yang dijadikan Tuhan pada hari kedua!",
+                        note: [587.33, 783.99, 880.00],
+                        svgType: "awan"
+                    },
+                    {
+                        id: "tetes",
+                        name: "Tetes Embun",
+                        role: "Sahabat Air Langit",
+                        say: "Tuhan memisahkan air di atas dan di bawah langit dengan begitu rapi dan indah!",
+                        note: [440.00, 587.33, 659.25],
+                        svgType: "tetes"
+                    }
+                ],
+                quiz: {
+                    question: "Apakah nama cakrawala yang dijadikan Allah pada hari kedua?",
+                    options: [
+                        { text: "Gunung", correct: false },
+                        { text: "Langit", correct: true },
+                        { text: "Pasir", correct: false }
+                    ],
+                    successMsg: "Hebat! Allah menamai cakrawala itu langit yang biru dan luas!",
+                    retryMsg: "Yuk coba lagi! Lihat ke atas saat cuaca cerah, di situlah cakrawala berada."
+                }
+            },
+            {
+                day: 3,
+                badgeText: "Hari ke-3",
+                badgeColor: "bg-emerald-600",
+                cardBg: "from-emerald-50 to-lime-50 border-emerald-200",
+                title: "Laut, Darat & Tumbuhan",
+                verse: "Kejadian 1:9–13",
+                shortSummary: "Air dikumpulkan menjadi laut, daratan muncul, lalu tumbuh rumput, sayur, dan pohon buah.",
+                story: "Pada hari ketiga, Allah menyatukan air sehingga tampak daratan yang disebut 'darat', dan kumpulan air disebut 'laut'. Lalu bumi menumbuhkan rumput, sayur-mayur, dan pohon berbuah.",
+                canvasTheme: "day3",
+                characters: [
+                    {
+                        id: "tunas",
+                        name: "Tunas Hijau",
+                        role: "Pohon Buah Kecil",
+                        say: "Aku tumbuh dari tanah yang subur dan menghasilkan buah segar berkat pemeliharaan Tuhan!",
+                        note: [523.25, 659.25, 1046.50],
+                        svgType: "tunas"
+                    },
+                    {
+                        id: "ombak",
+                        name: "Ombak Biru",
+                        role: "Penjaga Lautan",
+                        say: "Blub-blub! Air yang berkumpul menjadi laut yang luas dan menyegarkan!",
+                        note: [392.00, 523.25, 659.25],
+                        svgType: "ombak"
+                    }
+                ],
+                quiz: {
+                    question: "Apa yang tumbuh di daratan pada Hari ke-3 menurut Kejadian 1:11–12?",
+                    options: [
+                        { text: "Mobil dan rumah", correct: false },
+                        { text: "Tumbuhan hijau, sayur, dan pohon buah", correct: true },
+                        { text: "Bintang jatuh", correct: false }
+                    ],
+                    successMsg: "Tepat sekali! Tuhan menumbuhkan berbagai tanaman berbuah yang menyehatkan kita.",
+                    retryMsg: "Coba ingat lagi, apa yang muncul dari tanah setelah darat terlihat?"
+                }
+            },
+            {
+                day: 4,
+                badgeText: "Hari ke-4",
+                badgeColor: "bg-amber-500",
+                cardBg: "from-amber-50 to-orange-50 border-amber-200",
+                title: "Matahari, Bulan & Bintang",
+                verse: "Kejadian 1:14–19",
+                shortSummary: "Benda penerang di langit menerangi bumi, membedakan siang dan malam, serta menandai musim.",
+                story: "Pada hari keempat, Allah menjadikan benda-benda penerang di cakrawala: matahari yang besar untuk menguasai siang, serta bulan dan bintang untuk menguasai malam.",
+                canvasTheme: "day4",
+                characters: [
+                    {
+                        id: "surya",
+                        name: "Kak Surya",
+                        role: "Penguasa Siang",
+                        say: "Selamat pagi, Adik! Aku memberi cahaya hangat di siang hari supaya tanaman bisa tumbuh!",
+                        note: [659.25, 783.99, 987.77],
+                        svgType: "matahari"
+                    },
+                    {
+                        id: "bintang",
+                        name: "Bintang Kejora",
+                        role: "Teman Malam Hari",
+                        say: "Kelap-kelip! Aku dan teman-teman bintang menghiasi langit gelap bersama bulan!",
+                        note: [783.99, 987.77, 1174.66],
+                        svgType: "bintang"
+                    }
+                ],
+                quiz: {
+                    question: "Benda penerang manakah yang diciptakan Allah untuk menguasai siang hari?",
+                    options: [
+                        { text: "Matahari", correct: true },
+                        { text: "Lilin kecil", correct: false },
+                        { text: "Pelangi", correct: false }
+                    ],
+                    successMsg: "Keren! Matahari menerangi bumi pada siang hari, sedangkan bulan dan bintang menerangi malam.",
+                    retryMsg: "Ayo coba lagi! Benda langit manakah yang paling terang di siang hari?"
+                }
+            },
+            {
+                day: 5,
+                badgeText: "Hari ke-5",
+                badgeColor: "bg-teal-600",
+                cardBg: "from-teal-50 to-sky-50 border-teal-200",
+                title: "Hewan Laut & Burung",
+                verse: "Kejadian 1:20–23",
+                shortSummary: "Air penuh dengan makhluk hidup berenang dan burung-burung terbang melintasi langit.",
+                story: "Pada hari kelima, Allah berfirman supaya air berkeriapan penuh dengan makhluk hidup, dan burung-burung beterbangan di udara. Allah memberkati mereka agar bertambah banyak.",
+                canvasTheme: "day5",
+                characters: [
+                    {
+                        id: "nemo",
+                        name: "Koko Ikan",
+                        role: "Penjelajah Samudra",
+                        say: "Syubidu-wub! Aku berenang ke sana kemari di dalam air yang penuh kehidupan ciptaan Tuhan!",
+                        note: [493.88, 659.25, 783.99],
+                        svgType: "ikan"
+                    },
+                    {
+                        id: "pipi",
+                        name: "Pipi Burung",
+                        role: "Penyanyi Langit",
+                        say: "Cuit-cuit! Sayapku mengepak tinggi di udara sambil menyanyikan kebaikan Tuhan!",
+                        note: [783.99, 880.00, 1046.50],
+                        svgType: "burung"
+                    }
+                ],
+                quiz: {
+                    question: "Makhluk hidup apa saja yang diciptakan Allah pada Hari ke-5?",
+                    options: [
+                        { text: "Hewan air dan burung-burung di udara", correct: true },
+                        { text: "Hanya batu dan pasir", correct: false },
+                        { text: "Robot dan mainan", correct: false }
+                    ],
+                    successMsg: "Luar biasa! Ikan di laut dan burung di langit semuanya diberkati Tuhan!",
+                    retryMsg: "Coba ingat lagi makhluk hidup yang berenang di air dan terbang di langit."
+                }
+            },
+            {
+                day: 6,
+                badgeText: "Hari ke-6",
+                badgeColor: "bg-rose-600",
+                cardBg: "from-rose-50 to-amber-50 border-rose-200",
+                title: "Hewan Darat & Manusia",
+                verse: "Kejadian 1:24–28",
+                shortSummary: "Allah menjadikan hewan darat lalu menciptakan manusia menurut gambar-Nya untuk mengasihi dan merawat bumi.",
+                story: "Pada hari keenam, Allah menjadikan segala jenis hewan darat. Kemudian Allah berfirman: 'Baiklah Kita menjadikan manusia menurut gambar dan rupa Kita.' Manusia diberkati Tuhan untuk beranak cucu, memenuhi bumi, dan memeliharanya.",
+                canvasTheme: "day6",
+                characters: [
+                    {
+                        id: "leo",
+                        name: "Leo Singa",
+                        role: "Sahabat Hewan Darat",
+                        say: "Auum ramah! Kami hewan-hewan darat ikut bersyukur atas dunia indah yang Tuhan ciptakan!",
+                        note: [329.63, 440.00, 523.25],
+                        svgType: "singa"
+                    },
+                    {
+                        id: "dina",
+                        name: "Dina & Tobi",
+                        role: "Anak Ciptaan Istimewa",
+                        say: "Kami diciptakan menurut gambar Allah! Tugas kami adalah mengasihi sesama dan merawat bumi!",
+                        note: [523.25, 659.25, 783.99, 1046.50],
+                        svgType: "manusia"
+                    }
+                ],
+                quiz: {
+                    question: "Menurut Kejadian 1:26–28, manusia diciptakan menurut gambar siapa dan diberi tugas apa?",
+                    options: [
+                        { text: "Menurut gambar Allah, untuk memberkati dan memelihara bumi", correct: true },
+                        { text: "Menurut gambar batu, untuk tidur saja", correct: false },
+                        { text: "Menurut gambar angin, untuk merusak taman", correct: false }
+                    ],
+                    successMsg: "Puji Tuhan! Manusia diciptakan menurut gambar Allah untuk mengasihi, bersyukur, dan merawat ciptaan-Nya!",
+                    retryMsg: "Yuk coba lagi! Manusia diciptakan menurut gambar siapa di Kejadian 1:27?"
+                }
+            }
+        ];
+
+        /* =========================================================================
+           2. SYNTHESIZED SOUND ENGINE (TONE.JS - NO EXTERNAL AUDIO FILES)
+           ========================================================================= */
+        const SoundEngine = {
+            enabled: true,
+            initialized: false,
+
+            async init() {
+                if (!this.enabled) return;
+                if (!this.initialized && typeof Tone !== "undefined") {
+                    await Tone.start();
+                    this.initialized = true;
+                }
+            },
+
+            async playClick() {
+                if (!this.enabled || typeof Tone === "undefined") return;
+                try {
+                    await this.init();
+                    const synth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    synth.triggerAttackRelease("C5", "16n");
+                    setTimeout(() => synth.dispose(), 250);
+                } catch (err) {
+                    // Fail silently if audio context is blocked
+                }
+            },
+
+            async playNotes(freqs = [523.25, 659.25, 783.99]) {
+                if (!this.enabled || typeof Tone === "undefined") return;
+                try {
+                    await this.init();
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.25 }
+                    }).toDestination();
+                    const now = Tone.now();
+                    freqs.forEach((f, idx) => {
+                        synth.triggerAttackRelease(f, "8n", now + idx * 0.14);
+                    });
+                    setTimeout(() => synth.dispose(), freqs.length * 220 + 400);
+                } catch (err) {
+                    // Ignore audio error gracefully
+                }
+            },
+
+            async playSuccess() {
+                await this.playNotes([523.25, 659.25, 783.99, 1046.50]);
+            },
+
+            async playEncourage() {
+                await this.playNotes([392.00, 349.23]);
+            }
+        };
+
+        /* =========================================================================
+           3. CUSTOM SVG CHARACTER FACTORY (THEMED BY CREATION PROCESS)
+           ========================================================================= */
+        function createCharacterSVG(svgType, sizeClass = "w-14 h-14") {
+            switch (svgType) {
+                case "lentera":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="42" r="28" fill="#FEF08A" opacity="0.65"/>
+                        <rect x="30" y="14" width="20" height="6" rx="3" fill="#B45309"/>
+                        <path d="M26 24C26 21.8 27.8 20 30 20H50C52.2 20 54 21.8 54 24L58 56C58.3 58.4 56.4 60.5 54 60.5H26C23.6 60.5 21.7 58.4 22 56L26 24Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+                        <circle cx="34" cy="40" r="3.5" fill="#1E293B"/>
+                        <circle cx="46" cy="40" r="3.5" fill="#1E293B"/>
+                        <path d="M35 47C36.8 50 43.2 50 45 47" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="27" y="60.5" width="26" height="6" rx="3" fill="#92400E"/>
+                    </svg>`;
+                case "bulan":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M54 54C39.6 54 28 42.4 28 28C28 22.8 29.5 18 32.1 14C21.5 17.3 14 27.2 14 39C14 53.9 26.1 66 41 66C52.8 66 62.7 58.5 66 47.9C62 51.7 58.2 54 54 54Z" fill="#FDE047" stroke="#EAB308" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="41" r="3" fill="#334155"/>
+                        <circle cx="42" cy="43" r="3" fill="#334155"/>
+                        <path d="M34 48C35.5 50 39.5 50 41 48" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="58" cy="22" r="3" fill="#FBBF24"/>
+                    </svg>`;
+                case "awan":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M22 54H58C64.6 54 70 48.6 70 42C70 35.8 65.3 30.7 59.2 30.1C57.5 21.5 49.9 15 40.8 15C30.4 15 22 23.4 22 33.8C22 34.4 22 35 22.1 35.6C16.8 36.8 13 41.5 13 47C13 50.9 17.1 54 22 54Z" fill="#FFFFFF" stroke="#38BDF8" stroke-width="3"/>
+                        <circle cx="34" cy="40" r="3" fill="#0F172A"/>
+                        <circle cx="46" cy="40" r="3" fill="#0F172A"/>
+                        <path d="M36 46C38 48.5 42 48.5 44 46" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "tetes":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 14C40 14 20 38.5 20 50C20 61 29 70 40 70C51 70 60 61 60 50C60 38.5 40 14 40 14Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+                        <ellipse cx="32" cy="48" rx="4" ry="7" transform="rotate(-15 32 48)" fill="#E0F2FE" opacity="0.8"/>
+                        <circle cx="34" cy="51" r="2.8" fill="#0F172A"/>
+                        <circle cx="46" cy="51" r="2.8" fill="#0F172A"/>
+                        <path d="M37 56.5C38.5 58.5 41.5 58.5 43 56.5" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "tunas":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 66V36" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M40 38C26 38 18 28 18 18C29 18 38 25 40 38Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+                        <path d="M40 32C54 32 62 22 62 12C51 12 42 19 40 32Z" fill="#4ADE80" stroke="#16A34A" stroke-width="2.5"/>
+                        <circle cx="35" cy="27" r="2.5" fill="#14532D"/>
+                        <circle cx="45" cy="24" r="2.5" fill="#14532D"/>
+                        <ellipse cx="40" cy="67" rx="22" ry="5" fill="#86EFAC"/>
+                    </svg>`;
+                case "ombak":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M12 48C18 36 28 32 38 38C45 26 60 26 68 38V62H12V48Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M12 54C22 48 32 60 42 54C52 48 60 58 68 52V64H12V54Z" fill="#38BDF8"/>
+                        <circle cx="46" cy="42" r="3" fill="#0F172A"/>
+                        <circle cx="56" cy="42" r="3" fill="#0F172A"/>
+                        <path d="M48 48C50 50 53 50 55 48" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "matahari":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <g stroke="#F59E0B" stroke-width="4" stroke-linecap="round">
+                            <line x1="40" y1="7" x2="40" y2="15"/>
+                            <line x1="40" y1="65" x2="40" y2="73"/>
+                            <line x1="7" y1="40" x2="15" y2="40"/>
+                            <line x1="65" y1="40" x2="73" y2="40"/>
+                            <line x1="16.7" y1="16.7" x2="22.3" y2="22.3"/>
+                            <line x1="57.7" y1="57.7" x2="63.3" y2="63.3"/>
+                            <line x1="63.3" y1="16.7" x2="57.7" y2="22.3"/>
+                            <line x1="22.3" y1="57.7" x2="16.7" y2="63.3"/>
+                        </g>
+                        <circle cx="40" cy="40" r="19" fill="#FACC15" stroke="#EAB308" stroke-width="3"/>
+                        <circle cx="34" cy="38" r="3" fill="#1E293B"/>
+                        <circle cx="46" cy="38" r="3" fill="#1E293B"/>
+                        <path d="M35 45C37 48.5 43 48.5 45 45" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>`;
+                case "bintang":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 11L48.8 29.2L68.8 32L54.2 46L57.8 66L40 56.4L22.2 66L25.8 46L11.2 32L31.2 29.2L40 11Z" fill="#FDE047" stroke="#EAB308" stroke-width="3" stroke-linejoin="round"/>
+                        <circle cx="35" cy="39" r="2.8" fill="#1E293B"/>
+                        <circle cx="45" cy="39" r="2.8" fill="#1E293B"/>
+                        <path d="M36.5 45C38.5 47.5 41.5 47.5 43.5 45" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "ikan":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M64 40L74 28V52L64 40Z" fill="#FB923C" stroke="#EA580C" stroke-width="2.5" stroke-linejoin="round"/>
+                        <ellipse cx="40" cy="40" rx="24" ry="16" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+                        <path d="M32 32C36 37 36 43 32 48" stroke="#FED7AA" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="25" cy="37" r="3.2" fill="#FFFFFF"/>
+                        <circle cx="24.5" cy="37" r="1.7" fill="#0F172A"/>
+                        <path d="M21 44C23 46 26 46 28 44" stroke="#7C2D12" stroke-width="2.3" stroke-linecap="round"/>
+                    </svg>`;
+                case "burung":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <path d="M14 44L24 38L20 48L14 44Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
+                        <ellipse cx="40" cy="43" rx="18" ry="14" fill="#60A5FA" stroke="#2563EB" stroke-width="3"/>
+                        <path d="M57 40L68 43L57 47V40Z" fill="#FBBF24" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M34 40C38 26 48 24 50 36" fill="#93C5FD" stroke="#2563EB" stroke-width="2.5"/>
+                        <circle cx="49" cy="39" r="2.8" fill="#0F172A"/>
+                    </svg>`;
+                case "singa":
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="42" r="25" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+                        <circle cx="40" cy="43" r="16" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+                        <circle cx="25" cy="24" r="6" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+                        <circle cx="55" cy="24" r="6" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+                        <circle cx="35" cy="40" r="2.8" fill="#1E293B"/>
+                        <circle cx="45" cy="40" r="2.8" fill="#1E293B"/>
+                        <path d="M37 45H43L40 48.5L37 45Z" fill="#78350F"/>
+                        <path d="M35 51C37.5 53.5 42.5 53.5 45 51" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`;
+                case "manusia":
+                default:
+                    return `<svg class="${sizeClass}" viewBox="0 0 80 80" fill="none">
+                        <!-- Dina -->
+                        <circle cx="28" cy="34" r="12" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+                        <path d="M16 32C16 22 40 22 40 32C37 27 19 27 16 32Z" fill="#451A03"/>
+                        <path d="M17 64C17 51 39 51 39 64H17Z" fill="#F43F5E" stroke="#BE123C" stroke-width="2.5"/>
+                        <circle cx="24.5" cy="34" r="2" fill="#1E293B"/>
+                        <circle cx="31.5" cy="34" r="2" fill="#1E293B"/>
+                        <path d="M25.5 39C27 41 29 41 30.5 39" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Tobi -->
+                        <circle cx="52" cy="35" r="12" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/>
+                        <path d="M40 31C41 21 63 21 64 31C59 26 45 26 40 31Z" fill="#1E293B"/>
+                        <path d="M41 64C41 52 63 52 63 64H41Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2.5"/>
+                        <circle cx="48.5" cy="35" r="2" fill="#1E293B"/>
+                        <circle cx="55.5" cy="35" r="2" fill="#1E293B"/>
+                        <path d="M49.5 40C51 42 53 42 54.5 40" stroke="#7C2D12" stroke-width="2" stroke-linecap="round"/>
+                    </svg>`;
+            }
+        }
+
+        /* =========================================================================
+           4. APPLICATION STATE & PERSISTENCE
+           ========================================================================= */
+        const state = {
+            currentView: "intro", // "intro" | "map" | "day" | "summary"
+            currentDayIndex: 0, // 0..5
+            earnedStars: [], // array of completed day numbers [1..6]
+            exploredChars: {} // { [dayNumber]: Array of charIds }
+        };
+
+        /* =========================================================================
+           5. RESPONSIVE ANIMATED CREATION CANVAS (HTML5 CANVAS)
+           ========================================================================= */
+        const CreationCanvas = {
+            canvas: null,
+            ctx: null,
+            animId: null,
+            tick: 0,
+            theme: "day1",
+
+            init() {
+                this.canvas = document.getElementById("creation-canvas");
+                if (!this.canvas) return;
+                this.ctx = this.canvas.getContext("2d");
+                this.resize();
+                window.addEventListener("resize", () => this.resize());
+                this.startLoop();
+            },
+
+            resize() {
+                if (!this.canvas || !this.canvas.parentElement || !this.ctx) return;
+                const rect = this.canvas.parentElement.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.canvas.width = Math.floor(rect.width * dpr);
+                this.canvas.height = Math.floor(rect.height * dpr);
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            },
+
+            setTheme(theme) {
+                this.theme = theme;
+                this.resize();
+            },
+
+            startLoop() {
+                if (this.animId) cancelAnimationFrame(this.animId);
+                const render = () => {
+                    try {
+                        this.tick += 0.03;
+                        this.drawScene();
+                    } catch (err) {
+                        // Prevent animation loop crash if canvas is hidden
+                    }
+                    this.animId = requestAnimationFrame(render);
+                };
+                render();
+            },
+
+            drawScene() {
+                if (!this.canvas || !this.ctx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = this.canvas.width / dpr;
+                const h = this.canvas.height / dpr;
+                if (w <= 0 || h <= 0) return;
+
+                const ctx = this.ctx;
+                ctx.clearRect(0, 0, w, h);
+
+                if (this.theme === "day1") {
+                    const halfW = w * 0.52;
+                    const dayGrad = ctx.createLinearGradient(0, 0, halfW, h);
+                    dayGrad.addColorStop(0, "#FEF08A");
+                    dayGrad.addColorStop(1, "#7DD3FC");
+                    ctx.fillStyle = dayGrad;
+                    ctx.fillRect(0, 0, halfW, h);
+
+                    const nightGrad = ctx.createLinearGradient(halfW, 0, w, h);
+                    nightGrad.addColorStop(0, "#1E293B");
+                    nightGrad.addColorStop(1, "#0F172A");
+                    ctx.fillStyle = nightGrad;
+                    ctx.fillRect(halfW, 0, w - halfW, h);
+
+                    const rayRadius = 34 + Math.sin(this.tick * 2) * 5;
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+                    ctx.beginPath();
+                    ctx.arc(halfW * 0.5, h * 0.48, rayRadius + 18, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#FACC15";
+                    ctx.beginPath();
+                    ctx.arc(halfW * 0.5, h * 0.48, rayRadius * 0.75, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const stars = [
+                        [0.65, 0.25], [0.78, 0.18], [0.88, 0.35],
+                        [0.72, 0.58], [0.85, 0.72], [0.63, 0.78]
+                    ];
+                    stars.forEach(([sx, sy], i) => {
+                        const alpha = 0.4 + 0.6 * Math.abs(Math.sin(this.tick * 1.8 + i));
+                        ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(w * sx, h * sy, 3.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                } else if (this.theme === "day2") {
+                    const sky = ctx.createLinearGradient(0, 0, 0, h);
+                    sky.addColorStop(0, "#38BDF8");
+                    sky.addColorStop(1, "#E0F2FE");
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, w, h);
+
+                    for (let i = 0; i < 3; i++) {
+                        const speed = 18 + i * 8;
+                        const cx = ((this.tick * speed + i * 160) % (w + 140)) - 70;
+                        const cy = h * (0.28 + i * 0.22);
+                        this.drawCloud(ctx, cx, cy, 0.8 + i * 0.15);
+                    }
+
+                } else if (this.theme === "day3") {
+                    ctx.fillStyle = "#BAE6FD";
+                    ctx.fillRect(0, 0, w, h * 0.58);
+
+                    ctx.fillStyle = "#0284C7";
+                    ctx.fillRect(0, h * 0.58, w * 0.48, h * 0.42);
+
+                    ctx.fillStyle = "#4ADE80";
+                    ctx.beginPath();
+                    ctx.moveTo(w * 0.42, h * 0.58);
+                    ctx.quadraticCurveTo(w * 0.72, h * 0.5, w, h * 0.58);
+                    ctx.lineTo(w, h);
+                    ctx.lineTo(w * 0.42, h);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    [0.58, 0.74, 0.88].forEach((px, idx) => {
+                        const sway = Math.sin(this.tick * 2 + idx) * 5;
+                        const baseX = w * px;
+                        const baseY = h * 0.65;
+                        ctx.strokeStyle = "#15803D";
+                        ctx.lineWidth = 4;
+                        ctx.beginPath();
+                        ctx.moveTo(baseX, baseY);
+                        ctx.lineTo(baseX + sway, baseY - 28);
+                        ctx.stroke();
+
+                        ctx.fillStyle = idx === 1 ? "#F43F5E" : "#FACC15";
+                        ctx.beginPath();
+                        ctx.arc(baseX + sway, baseY - 32, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                } else if (this.theme === "day4") {
+                    const grad = ctx.createLinearGradient(0, 0, w, h);
+                    grad.addColorStop(0, "#7DD3FC");
+                    grad.addColorStop(0.55, "#FDE68A");
+                    grad.addColorStop(1, "#312E81");
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+
+                    const sunX = w * 0.28;
+                    const sunY = h * 0.46;
+                    ctx.save();
+                    ctx.translate(sunX, sunY);
+                    ctx.rotate(this.tick * 0.35);
+                    ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+                    ctx.lineWidth = 3;
+                    for (let a = 0; a < 12; a++) {
+                        const ang = (a * Math.PI) / 6;
+                        ctx.beginPath();
+                        ctx.moveTo(Math.cos(ang) * 28, Math.sin(ang) * 28);
+                        ctx.lineTo(Math.cos(ang) * 42, Math.sin(ang) * 42);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+
+                    ctx.fillStyle = "#FACC15";
+                    ctx.beginPath();
+                    ctx.arc(sunX, sunY, 24, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let s = 0; s < 7; s++) {
+                        const sx = w * (0.58 + (s % 3) * 0.13);
+                        const sy = h * (0.22 + Math.floor(s / 3) * 0.26);
+                        const r = 2.5 + Math.abs(Math.sin(this.tick * 2 + s)) * 2.5;
+                        ctx.fillStyle = "#FEF08A";
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                } else if (this.theme === "day5") {
+                    ctx.fillStyle = "#BAE6FD";
+                    ctx.fillRect(0, 0, w, h * 0.45);
+
+                    const ocean = ctx.createLinearGradient(0, h * 0.45, 0, h);
+                    ocean.addColorStop(0, "#06B6D4");
+                    ocean.addColorStop(1, "#0369A1");
+                    ctx.fillStyle = ocean;
+                    ctx.fillRect(0, h * 0.45, w, h * 0.55);
+
+                    const bx = ((this.tick * 45) % (w + 60)) - 30;
+                    const by = h * 0.22 + Math.sin(this.tick * 4) * 6;
+                    const flap = Math.sin(this.tick * 10) * 7;
+                    ctx.strokeStyle = "#1E293B";
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(bx - 12, by + flap);
+                    ctx.quadraticCurveTo(bx - 4, by - 6, bx, by);
+                    ctx.quadraticCurveTo(bx + 4, by - 6, bx + 12, by + flap);
+                    ctx.stroke();
+
+                    const fx = ((this.tick * 35 + 80) % (w + 70)) - 35;
+                    const fy = h * 0.72 + Math.cos(this.tick * 3) * 7;
+                    ctx.fillStyle = "#FB923C";
+                    ctx.beginPath();
+                    ctx.ellipse(fx, fy, 18, 10, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(fx - 16, fy);
+                    ctx.lineTo(fx - 26, fy - 8);
+                    ctx.lineTo(fx - 26, fy + 8);
+                    ctx.closePath();
+                    ctx.fill();
+
+                } else {
+                    ctx.fillStyle = "#BAE6FD";
+                    ctx.fillRect(0, 0, w, h * 0.55);
+
+                    ctx.fillStyle = "#86EFAC";
+                    ctx.beginPath();
+                    ctx.ellipse(w * 0.25, h * 0.62, w * 0.45, h * 0.22, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#4ADE80";
+                    ctx.beginPath();
+                    ctx.ellipse(w * 0.75, h * 0.68, w * 0.5, h * 0.25, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = "#22C55E";
+                    ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+                    for (let k = 0; k < 4; k++) {
+                        const hx = w * (0.2 + k * 0.2);
+                        const hy = h * 0.35 + Math.sin(this.tick * 2.2 + k) * 10;
+                        ctx.fillStyle = "rgba(244, 63, 94, 0.75)";
+                        ctx.beginPath();
+                        ctx.arc(hx - 4, hy, 5, 0, Math.PI * 2);
+                        ctx.arc(hx + 4, hy, 5, 0, Math.PI * 2);
+                        ctx.moveTo(hx - 9, hy + 2);
+                        ctx.lineTo(hx, hy + 12);
+                        ctx.lineTo(hx + 9, hy + 2);
+                        ctx.fill();
+                    }
+                }
+            },
+
+            drawCloud(ctx, x, y, scale) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale, scale);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+                ctx.beginPath();
+                ctx.arc(-18, 4, 14, 0, Math.PI * 2);
+                ctx.arc(0, -4, 18, 0, Math.PI * 2);
+                ctx.arc(18, 4, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        };
+
+        /* =========================================================================
+           6. UI RENDERING & EVENT CONTROLLERS
+           ========================================================================= */
+        function updateHeaderStars() {
+            const starEl = document.getElementById("star-count");
+            if (starEl) {
+                starEl.textContent = String(state.earnedStars.length);
+            }
+        }
+
+        function switchView(viewName) {
+            state.currentView = viewName;
+            ["view-intro", "view-map", "view-day", "view-summary"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.toggle("hidden", id !== `view-${viewName}`);
+                }
+            });
+
+            if (viewName === "map") {
+                renderMapView();
+            } else if (viewName === "day") {
+                renderDayView(state.currentDayIndex);
+                requestAnimationFrame(() => CreationCanvas.resize());
+            } else if (viewName === "summary") {
+                renderSummaryView();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderIntroCharacters() {
+            const container = document.getElementById("intro-characters-grid");
+            if (!container) return;
+            const featured = CREATION_DAYS.map((d) => ({
+                day: d.day,
+                char: d.characters[d.day === 6 ? 1 : 0]
+            }));
+
+            container.innerHTML = featured.map((item) => `
+                <button type="button" data-jump-day="${item.day - 1}"
+                    class="intro-char-btn btn-3d bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl p-2.5 flex flex-col items-center text-center">
+                    <div class="animate-float">${createCharacterSVG(item.char.svgType, "w-12 h-12 sm:w-14 sm:h-14")}</div>
+                    <span class="text-[11px] font-extrabold text-sky-700 mt-1">Hari ke-${item.day}</span>
+                    <span class="text-xs font-bold text-slate-800 line-clamp-1">${item.char.name}</span>
+                </button>
+            `).join("");
+
+            container.querySelectorAll(".intro-char-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    const idx = Number(btn.getAttribute("data-jump-day"));
+                    state.currentDayIndex = idx;
+                    switchView("day");
+                });
+            });
+        }
+
+        function renderMapView() {
+            const container = document.getElementById("map-cards-container");
+            const badge = document.getElementById("completion-badge");
+            const banner = document.getElementById("final-celebration-banner");
+
+            if (badge) {
+                badge.textContent = `${state.earnedStars.length} dari 6 Hari Selesai`;
+            }
+            if (banner) {
+                banner.classList.toggle("hidden", state.earnedStars.length < 6);
+            }
+            if (!container) return;
+
+            container.innerHTML = CREATION_DAYS.map((d, idx) => {
+                const isDone = state.earnedStars.includes(d.day);
+                const leadChar = d.characters[d.day === 6 ? 1 : 0];
+                return `
+                    <div class="bg-gradient-to-br ${d.cardBg} border-2 rounded-3xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="${d.badgeColor} text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                                    ${d.badgeText}
+                                </span>
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${isDone ? "bg-amber-200 text-amber-900" : "bg-white/80 text-slate-500"}">
+                                    ${isDone ? "⭐ Dapat Bintang" : "☆ Belum Selesai"}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3 my-2">
+                                <div class="shrink-0 bg-white/85 rounded-2xl p-1.5 border border-white shadow-sm">
+                                    ${createCharacterSVG(leadChar.svgType, "w-12 h-12")}
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 leading-snug">${d.title}</h3>
+                                    <p class="text-xs font-bold text-slate-500">${d.verse}</p>
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+                                ${d.shortSummary}
+                            </p>
+                        </div>
+
+                        <button type="button" data-day-index="${idx}"
+                            class="map-play-btn btn-3d w-full ${isDone ? "bg-emerald-500 hover:bg-emerald-600 border-emerald-700" : "bg-sky-500 hover:bg-sky-600 border-sky-700"} text-white border-2 py-2.5 rounded-2xl font-bold text-sm">
+                            ${isDone ? "🔁 Main & Ulangi Hari Ini" : "▶️ Ayo Mulai Hari Ini"}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            container.querySelectorAll(".map-play-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    state.currentDayIndex = Number(btn.getAttribute("data-day-index"));
+                    switchView("day");
+                });
+            });
+        }
+
+        function renderDayPills() {
+            const bar = document.getElementById("day-pills-bar");
+            if (!bar) return;
+
+            bar.innerHTML = CREATION_DAYS.map((d, idx) => {
+                const active = idx === state.currentDayIndex;
+                const done = state.earnedStars.includes(d.day);
+                return `
+                    <button type="button" data-pill-idx="${idx}"
+                        class="day-pill-btn shrink-0 px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm border-2 transition flex items-center gap-1.5 ${
+                            active
+                                ? "bg-slate-800 text-white border-slate-900 shadow"
+                                : "bg-white/90 text-slate-700 border-slate-200 hover:bg-sky-50"
+                        }">
+                        <span>Hari ${d.day}</span>
+                        <span>${done ? "⭐" : "☆"}</span>
+                    </button>
+                `;
+            }).join("");
+
+            bar.querySelectorAll(".day-pill-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    state.currentDayIndex = Number(btn.getAttribute("data-pill-idx"));
+                    renderDayView(state.currentDayIndex);
+                });
+            });
+        }
+
+        function renderDayView(dayIdx) {
+            const d = CREATION_DAYS[dayIdx];
+            if (!d) return;
+
+            renderDayPills();
+            CreationCanvas.setTheme(d.canvasTheme);
+
+            const badge = document.getElementById("day-badge");
+            const title = document.getElementById("day-title");
+            const verse = document.getElementById("day-verse");
+            const story = document.getElementById("day-story");
+            const speechBubble = document.getElementById("character-speech-bubble");
+            const feedback = document.getElementById("quiz-feedback");
+
+            if (badge) {
+                badge.className = `px-3 py-1 rounded-xl text-white font-display font-bold text-sm sm:text-base shadow ${d.badgeColor}`;
+                badge.textContent = d.badgeText;
+            }
+            if (title) title.textContent = d.title;
+            if (verse) verse.textContent = d.verse;
+            if (story) story.textContent = d.story;
+            if (speechBubble) {
+                speechBubble.textContent = `💬 Klik karakter ${d.characters[0].name} atau ${d.characters[1].name} untuk mendengar ceritanya!`;
+            }
+            if (feedback) {
+                feedback.classList.add("hidden");
+                feedback.textContent = "";
+            }
+
+            if (!state.exploredChars[d.day]) {
+                state.exploredChars[d.day] = [];
+            }
+
+            const charsContainer = document.getElementById("characters-container");
+            const exploredBadge = document.getElementById("char-explored-count");
+
+            const refreshExploredBadge = () => {
+                if (exploredBadge) {
+                    exploredBadge.textContent = `${state.exploredChars[d.day].length}/${d.characters.length} Disentuh`;
+                }
+            };
+            refreshExploredBadge();
+
+            if (charsContainer) {
+                charsContainer.innerHTML = d.characters.map((ch) => {
+                    const touched = state.exploredChars[d.day].includes(ch.id);
+                    return `
+                        <button type="button" data-char-id="${ch.id}"
+                            class="char-card-btn btn-3d bg-white hover:bg-amber-50 border-2 ${touched ? "border-emerald-400" : "border-sky-200"} rounded-2xl p-2.5 flex items-center gap-3 text-left">
+                            <div class="shrink-0 animate-float">${createCharacterSVG(ch.svgType, "w-12 h-12 sm:w-14 sm:h-14")}</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-bold text-sm text-slate-800 truncate">${ch.name}</span>
+                                    ${touched ? '<span class="text-xs text-emerald-600 font-extrabold">✓</span>' : ""}
+                                </div>
+                                <p class="text-[11px] font-semibold text-sky-700 truncate">${ch.role}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join("");
+
+                charsContainer.querySelectorAll(".char-card-btn").forEach((btn) => {
+                    btn.addEventListener("click", async () => {
+                        const charId = btn.getAttribute("data-char-id");
+                        const found = d.characters.find((c) => c.id === charId);
+                        if (!found) return;
+
+                        if (!state.exploredChars[d.day].includes(charId)) {
+                            state.exploredChars[d.day].push(charId);
+                            btn.classList.remove("border-sky-200");
+                            btn.classList.add("border-emerald-400");
+                            refreshExploredBadge();
+                        }
+
+                        if (speechBubble) {
+                            speechBubble.classList.remove("animate-pop");
+                            void speechBubble.offsetWidth;
+                            speechBubble.classList.add("animate-pop");
+                            speechBubble.textContent = `🗣️ ${found.name}: "${found.say}"`;
+                        }
+
+                        await SoundEngine.playNotes(found.note);
+                    });
+                });
+            }
+
+            const alreadyEarned = state.earnedStars.includes(d.day);
+            const starStatus = document.getElementById("day-star-status");
+            const qText = document.getElementById("quiz-question");
+            const optsContainer = document.getElementById("quiz-options");
+
+            if (starStatus) {
+                starStatus.textContent = alreadyEarned ? "⭐ Bintang Diraih!" : "Belum Dapat ⭐";
+                starStatus.className = alreadyEarned
+                    ? "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900"
+                    : "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-slate-500 border border-slate-200";
+            }
+
+            if (qText) qText.textContent = d.quiz.question;
+
+            if (optsContainer) {
+                optsContainer.innerHTML = d.quiz.options.map((opt, oIdx) => `
+                    <button type="button" data-correct="${opt.correct}" data-opt-idx="${oIdx}"
+                        class="quiz-opt-btn btn-3d w-full text-left bg-white hover:bg-emerald-100/70 border-2 border-emerald-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between gap-2">
+                        <span>${opt.text}</span>
+                        <span class="text-base">${alreadyEarned && opt.correct ? "⭐" : "👉"}</span>
+                    </button>
+                `).join("");
+
+                optsContainer.querySelectorAll(".quiz-opt-btn").forEach((optBtn) => {
+                    optBtn.addEventListener("click", async () => {
+                        const isCorrect = optBtn.getAttribute("data-correct") === "true";
+                        if (!feedback) return;
+
+                        feedback.classList.remove("hidden", "animate-wiggle", "bg-emerald-100", "text-emerald-900", "border", "border-emerald-300", "bg-rose-100", "text-rose-900", "border-rose-300");
+                        void feedback.offsetWidth;
+
+                        if (isCorrect) {
+                            feedback.classList.add("bg-emerald-100", "text-emerald-900", "border", "border-emerald-300", "animate-pop");
+                            feedback.textContent = `🎉 ${d.quiz.successMsg}`;
+
+                            if (!state.earnedStars.includes(d.day)) {
+                                state.earnedStars.push(d.day);
+                                updateHeaderStars();
+                                renderDayPills();
+                            }
+
+                            if (starStatus) {
+                                starStatus.textContent = "⭐ Bintang Diraih!";
+                                starStatus.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900";
+                            }
+
+                            optsContainer.querySelectorAll(".quiz-opt-btn").forEach((b) => {
+                                if (b.getAttribute("data-correct") === "true") {
+                                    b.classList.remove("border-emerald-200", "bg-white");
+                                    b.classList.add("border-emerald-500", "bg-emerald-200/70");
+                                    const iconSpan = b.querySelector("span:last-child");
+                                    if (iconSpan) iconSpan.textContent = "⭐";
+                                }
+                            });
+
+                            await SoundEngine.playSuccess();
+                        } else {
+                            feedback.classList.add("bg-rose-100", "text-rose-900", "border", "border-rose-300", "animate-wiggle");
+                            feedback.textContent = `💛 ${d.quiz.retryMsg}`;
+                            await SoundEngine.playEncourage();
+                        }
+                    });
+                });
+            }
+
+            const prevBtn = document.getElementById("btn-prev-day");
+            const nextBtn = document.getElementById("btn-next-day");
+            const nextLabel = document.getElementById("next-day-label");
+
+            if (prevBtn) {
+                prevBtn.disabled = dayIdx === 0;
+            }
+            if (nextLabel) {
+                nextLabel.textContent = dayIdx < CREATION_DAYS.length - 1 ? "Hari Berikutnya" : "Lihat Peta / Rangkuman";
+            }
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+        }
+
+        function renderSummaryView() {
+            const grid = document.getElementById("summary-grid");
+            if (!grid) return;
+
+            grid.innerHTML = CREATION_DAYS.map((d) => {
+                const earned = state.earnedStars.includes(d.day);
+                const char = d.characters[d.day === 6 ? 1 : 0];
+                return `
+                    <div class="bg-gradient-to-br ${d.cardBg} border-2 rounded-2xl p-4 flex items-start gap-3">
+                        <div class="shrink-0 bg-white rounded-xl p-1.5 border border-white shadow-sm">
+                            ${createCharacterSVG(char.svgType, "w-12 h-12")}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-xs font-extrabold text-slate-800">${d.badgeText}: ${d.title}</span>
+                                <span class="text-xs">${earned ? "⭐" : "☆"}</span>
+                            </div>
+                            <p class="text-[11px] font-bold text-slate-500 mb-1">${d.verse}</p>
+                            <p class="text-xs text-slate-700 leading-snug">${d.shortSummary}</p>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* =========================================================================
+           7. INITIALIZATION & GLOBAL EVENT LISTENERS
+           ========================================================================= */
+        function initYouTubeLearningPanel() {
+            const toggleBtn = document.getElementById("btn-toggle-video-intro");
+            const panel = document.getElementById("youtube-learning-panel");
+            const tabsContainer = document.getElementById("yt-video-tabs");
+            const iframe = document.getElementById("yt-player-iframe");
+            const titleEl = document.getElementById("yt-active-title");
+            const linkEl = document.getElementById("yt-external-link");
+
+            if (!toggleBtn || !panel || !tabsContainer || !iframe) return;
+
+            const selectVideo = (index) => {
+                const vid = CREATION_VIDEOS[index] || CREATION_VIDEOS[0];
+                iframe.src = `https://www.youtube.com/embed/${vid.id}`;
+                if (titleEl) titleEl.textContent = vid.title;
+                if (linkEl) linkEl.href = vid.url;
+
+                tabsContainer.querySelectorAll(".yt-tab-btn").forEach((btn, idx) => {
+                    const active = idx === index;
+                    btn.className = `yt-tab-btn btn-3d px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                        active
+                            ? "bg-rose-600 text-white border-rose-800"
+                            : "bg-white text-rose-800 border-rose-200 hover:bg-rose-100"
+                    }`;
+                });
+            };
+
+            tabsContainer.innerHTML = CREATION_VIDEOS.map((vid, idx) => `
+                <button type="button" data-yt-idx="${idx}" class="yt-tab-btn btn-3d px-3 py-1.5 rounded-xl text-xs font-extrabold border">
+                    ${vid.shortLabel}
+                </button>
+            `).join("");
+
+            selectVideo(0);
+
+            tabsContainer.querySelectorAll(".yt-tab-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    selectVideo(Number(btn.getAttribute("data-yt-idx")));
+                });
+            });
+
+            toggleBtn.addEventListener("click", async () => {
+                await SoundEngine.playClick();
+                panel.classList.toggle("hidden");
+                if (!panel.classList.contains("hidden")) {
+                    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderIntroCharacters();
+            updateHeaderStars();
+            CreationCanvas.init();
+            initYouTubeLearningPanel();
+
+            const soundBtn = document.getElementById("btn-sound");
+            const soundIcon = document.getElementById("sound-icon");
+            const soundLabel = document.getElementById("sound-label");
+
+            if (soundBtn) {
+                soundBtn.addEventListener("click", async () => {
+                    SoundEngine.enabled = !SoundEngine.enabled;
+                    if (soundIcon) soundIcon.textContent = SoundEngine.enabled ? "🔊" : "🔇";
+                    if (soundLabel) soundLabel.textContent = SoundEngine.enabled ? "Suara" : "Bisukan";
+                    if (SoundEngine.enabled) {
+                        await SoundEngine.playClick();
+                    }
+                });
+            }
+
+            const homeBtn = document.getElementById("btn-home");
+            if (homeBtn) {
+                homeBtn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    switchView("intro");
+                });
+            }
+
+            const startBtn = document.getElementById("btn-start-adventure");
+            if (startBtn) {
+                startBtn.addEventListener("click", async () => {
+                    await SoundEngine.playNotes([523.25, 659.25, 783.99]);
+                    state.currentDayIndex = 0;
+                    switchView("day");
+                });
+            }
+
+            const openMapBtn = document.getElementById("btn-open-map");
+            if (openMapBtn) {
+                openMapBtn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    switchView("map");
+                });
+            }
+
+            const readStoryBtn = document.getElementById("btn-read-story");
+            if (readStoryBtn) {
+                readStoryBtn.addEventListener("click", async () => {
+                    const currentDay = CREATION_DAYS[state.currentDayIndex];
+                    const notes = currentDay?.characters?.[0]?.note || [523.25, 659.25, 783.99];
+                    await SoundEngine.playNotes(notes);
+                });
+            }
+
+            const prevDayBtn = document.getElementById("btn-prev-day");
+            if (prevDayBtn) {
+                prevDayBtn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    if (state.currentDayIndex > 0) {
+                        state.currentDayIndex -= 1;
+                        renderDayView(state.currentDayIndex);
+                    }
+                });
+            }
+
+            const nextDayBtn = document.getElementById("btn-next-day");
+            if (nextDayBtn) {
+                nextDayBtn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    if (state.currentDayIndex < CREATION_DAYS.length - 1) {
+                        state.currentDayIndex += 1;
+                        renderDayView(state.currentDayIndex);
+                    } else {
+                        switchView("map");
+                    }
+                });
+            }
+
+            const bannerSummaryBtn = document.getElementById("btn-banner-summary");
+            if (bannerSummaryBtn) {
+                bannerSummaryBtn.addEventListener("click", async () => {
+                    await SoundEngine.playSuccess();
+                    switchView("summary");
+                });
+            }
+
+            const backToMapBtn = document.getElementById("btn-back-to-map");
+            if (backToMapBtn) {
+                backToMapBtn.addEventListener("click", async () => {
+                    await SoundEngine.playClick();
+                    switchView("map");
+                });
+            }
+
+            const resetBtn = document.getElementById("btn-reset-progress");
+            if (resetBtn) {
+                resetBtn.addEventListener("click", async () => {
+                    state.earnedStars = [];
+                    state.exploredChars = {};
+                    state.currentDayIndex = 0;
+                    updateHeaderStars();
+                    await SoundEngine.playClick();
+                    switchView("intro");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
